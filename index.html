@@ -326,16 +326,41 @@
 <section id="christmas" class="xmas">
   <div class="wrap">
     <div class="head">
-      <span class="label muted">December · Coming soon</span>
+      <span class="label muted"><span class="live-dot"></span>1–12 December · Live now</span>
       <h2>12 Days of Christmas.</h2>
       <div class="side">
-        <p class="copy">Twelve days of giveaways for Hybrid Club members this December. A new present each day, from a different brand. Dates and brands are dropping soon.</p>
-        <a href="#join" class="btn fill" style="margin-top:24px">Hear about it first</a>
+        <p class="copy">Twelve days. Twelve brands. A new present opens every day on our Instagram. Day 01 is out.</p>
       </div>
     </div>
-    <div class="gifts" role="img" aria-label="Twelve wrapped presents, one for each day, still to be opened">
-    <div class="gift g-red"><span class="lid"><i></i></span><b>01</b></div>
-    <div class="gift g-cream"><span class="lid"><i></i></span><b>02</b></div>
+
+    <article class="reveal" aria-labelledby="day01-title">
+      <figure class="reveal-media">
+        <span class="reveal-day" aria-hidden="true">01</span>
+        <img src="images/day01-oxyshred.webp" alt="EHPlabs OxyShred Energy Lime Cooler can and 12-pack box" width="640" height="600" loading="lazy">
+        <figcaption class="label">EHPlabs × Hybrid Club</figcaption>
+      </figure>
+      <div class="reveal-txt">
+        <div class="reveal-tag"><span class="label">Day 01 · Tue 01 Dec</span><span class="label rv-brand">Thanks to @ehplabs</span></div>
+        <h3 id="day01-title"><span class="win">Win</span> a 12-pack of OxyShred Energy.</h3>
+        <p class="reveal-sub"><span class="lime">Lime Cooler</span> · valued at $60</p>
+        <ol class="enter">
+          <li><b>01</b><span><strong>Follow</strong> @hybridclubau + @ehplabs</span></li>
+          <li><b>02</b><span><strong>Comment</strong> and tag the mate you train with</span></li>
+          <li><b>03</b><span><strong>Bonus entry</strong> by sharing the post to your story</span></li>
+        </ol>
+        <div class="closes">
+          <span class="label">Entries close 7pm tonight</span>
+          <span class="clock" id="day01Clock" role="timer" aria-live="off">--:--:--</span>
+        </div>
+        <p class="collect label">Locals only · Collect tonight at the 7pm night run, Samantha Riley Drive</p>
+        <a class="btn fill" href="https://www.instagram.com/hybridclubau/" target="_blank" rel="noopener">Enter on Instagram &rarr;</a>
+      </div>
+    </article>
+
+    <div class="gifts-head"><span class="label muted">The calendar</span><span class="label muted">One opens every day</span></div>
+    <div class="gifts" role="img" aria-label="Twelve presents, one for each day. Day 1 is open, days 2 to 12 are still wrapped">
+    <div class="gift g-red open"><span class="lid"><i></i></span><b>01</b><em class="label">EHPlabs</em></div>
+    <div class="gift g-cream next"><span class="lid"><i></i></span><b>02</b><em class="label">Tomorrow</em></div>
     <div class="gift g-pine"><span class="lid"><i></i></span><b>03</b></div>
     <div class="gift g-gold"><span class="lid"><i></i></span><b>04</b></div>
     <div class="gift g-red"><span class="lid"><i></i></span><b>05</b></div>
@@ -542,6 +567,18 @@
     const auto=()=>{ if(matchMedia('(prefers-reduced-motion:reduce)').matches) return; clearInterval(timer); timer=setInterval(()=>show(i+1),4000); };
     box.querySelector('.slide-next').addEventListener('click',()=>{ show(i+1); auto(); });
     auto();
+  })();
+  // 12 Days, Day 01: countdown to entries closing at 7pm Tue 1 Dec, Sydney time
+  (function(){
+    const el=document.getElementById('day01Clock'); if(!el) return;
+    const end=new Date('2026-12-01T19:00:00+11:00').getTime(), p=n=>String(n).padStart(2,'0');
+    let timer;
+    function tick(){
+      const t=Math.floor((end-Date.now())/1000);
+      if(t<=0){ el.textContent='Closed'; el.closest('.closes').classList.add('done'); el.closest('.closes').querySelector('.label').textContent='Entries closed · Winner drawn'; clearInterval(timer); return; }
+      el.textContent=p(Math.floor(t/3600))+':'+p(Math.floor(t%3600/60))+':'+p(t%60);
+    }
+    tick(); timer=setInterval(tick,1000);
   })();
   // LSKD code copy
   (function(){
